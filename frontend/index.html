@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feedback Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Icon rail sidebar -->
+    <nav class="rail">
+      <button class="rail-item active" data-nav="home" title="Home">
+        <span class="rail-icon">⌂</span>
+      </button>
+      <button class="rail-item" data-nav="feedback" title="Feedback">
+        <span class="rail-icon">💬</span>
+      </button>
+      <button class="rail-item" data-nav="activity" title="Feedback activity">
+        <span class="rail-icon">☰</span>
+      </button>
+      <div class="rail-spacer"></div>
+      <button class="rail-item" data-nav="settings" title="Settings">
+        <span class="rail-icon">⚙</span>
+      </button>
+    </nav>
+
+    <main class="content">
+      <!-- ===== HOME VIEW ===== -->
+      <section class="view" id="view-home">
+        <div class="home-grid">
+          <div class="home-main">
+            <h1 class="page-title">Welcome</h1>
+            <p class="page-sub">Your feedback is essential to helping us make Windows great!</p>
+
+            <div class="search-row">
+              <input type="text" id="homeSearch" placeholder="Give us feedback to make Windows better" />
+            </div>
+
+            <div class="tile-row">
+              <button class="tile tile-blue" data-open-form="problem">
+                <span class="tile-icon">⚠</span>
+                <span class="tile-label">Report a problem</span>
+              </button>
+              <button class="tile tile-blue" data-open-form="suggestion">
+                <span class="tile-icon">💡</span>
+                <span class="tile-label">Suggest a feature</span>
+              </button>
+            </div>
+
+            <div class="info-card">
+              <div class="info-card-icon">📈</div>
+              <div>
+                <h3>Get to the full experience of Feedback Hub</h3>
+                <p>Track your feedback and vote for feedback similar to yours. Search for feedback similar to yours, or upvote if you find one that matches.</p>
+                <button class="link-btn" data-nav="signin">Sign in</button>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-card-icon">📨</div>
+              <div>
+                <h3>Send us your feedback to help make Windows better</h3>
+                <p>Your feedback is essential to helping us make Windows great. Start sharing your feedback by tapping on the top of any category.</p>
+                <button class="link-btn" data-nav="feedback">Give feedback</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="home-side">
+            <div class="side-card">
+              <div class="avatar-circle">＋</div>
+              <button class="btn-outline full" data-nav="signin">Sign in</button>
+              <button class="link-small">Rate Windows</button>
+              <button class="link-small">Rate your PC</button>
+            </div>
+
+            <div class="side-card">
+              <h4>Quick links</h4>
+              <ul class="link-list">
+                <li><a href="#" data-toast="Opens setup guidance">Learn how to give us feedback</a></li>
+                <li><a href="#" data-toast="Opens support">Get support and ask questions</a></li>
+                <li><a href="#" data-nav="activity">Explore Windows Community</a></li>
+                <li><a href="#" data-toast="Opens privacy statement">Privacy statement</a></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ===== FEEDBACK LANDING VIEW ===== -->
+      <section class="view" id="view-feedback" hidden>
+        <p class="breadcrumb">⌂ &nbsp;Give feedback</p>
+        <h1 class="page-title">Help make Windows better</h1>
+        <p class="page-sub">Select a feedback type to get started</p>
+
+        <div class="tile-row three">
+          <button class="tile tile-card" data-open-form="suggestion">
+            <span class="tile-icon-lg">💬</span>
+            <span class="tile-label-dark">Make a suggestion</span>
+          </button>
+          <button class="tile tile-card" data-open-form="problem">
+            <span class="tile-icon-lg">📄</span>
+            <span class="tile-label-dark">Report a problem</span>
+          </button>
+          <button class="tile tile-card" data-open-form="compliment">
+            <span class="tile-icon-lg">⭐</span>
+            <span class="tile-label-dark">Give a compliment</span>
+          </button>
+        </div>
+
+        <p class="signin-line">Sign in to track your feedback and participate in the community.</p>
+        <button class="btn-outline" data-nav="signin">👤 Sign in</button>
+
+        <h2 class="section-title">Additional feedback and support options</h2>
+        <hr class="divider" />
+        <div class="option-row">
+          <div class="option-col">
+            <h4>💠 Join the Windows Insider Programme</h4>
+            <p>Help shape the future of Windows. If you love getting early access to new features and want to help us build Windows, then sign up to become a Windows Insider.</p>
+            <a href="#" data-toast="Opens Insider Programme">Join the Windows Insider Programme ↗</a>
+          </div>
+          <div class="option-col">
+            <h4>🎧 Learn how to get help with Windows</h4>
+            <p>If you'd like some help with a problem or setting up your device, visit Microsoft Support.</p>
+            <a href="#" data-toast="Opens Microsoft Support">Go to Microsoft Support ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ACTIVITY / BROWSE VIEW ===== -->
+      <section class="view" id="view-activity" hidden>
+        <div class="activity-header">
+          <div>
+            <h1 class="page-title">Feedback activity</h1>
+            <p class="page-sub">All feedback that's been shared to help make Windows great</p>
+          </div>
+          <button class="btn-primary" data-nav="feedback">+ Give feedback</button>
+        </div>
+
+        <div class="activity-toolbar">
+          <input type="text" id="activitySearch" placeholder="Search feedback" />
+          <select id="filterCategory">
+            <option value="">All types</option>
+            <option value="problem">Problem</option>
+            <option value="suggestion">Suggestion</option>
+            <option value="compliment">Compliment</option>
+          </select>
+          <select id="filterArea">
+            <option value="">All areas</option>
+          </select>
+          <select id="filterStatus">
+            <option value="">All statuses</option>
+            <option value="new">New</option>
+            <option value="under_review">Under review</option>
+            <option value="in_triage">In triage</option>
+            <option value="fixed">Fixed</option>
+            <option value="wont_fix">Won't fix</option>
+          </select>
+          <select id="sortOrder">
+            <option value="votes">Most upvoted</option>
+            <option value="new">Newest</option>
+          </select>
+        </div>
+
+        <div class="feedback-list" id="feedbackList"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <p>No feedback matches these filters yet.</p>
+        </div>
+      </section>
+
+      <!-- ===== SETTINGS VIEW ===== -->
+      <section class="view" id="view-settings" hidden>
+        <h1 class="page-title">Settings</h1>
+        <p class="page-sub">This is a demo build — settings are for show.</p>
+        <div class="settings-row">
+          <span>Show feedback from all users</span>
+          <label class="switch"><input type="checkbox" checked /><span class="slider"></span></label>
+        </div>
+        <div class="settings-row">
+          <span>Notify me about status changes</span>
+          <label class="switch"><input type="checkbox" /><span class="slider"></span></label>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== SIGN IN MODAL ===== -->
+  <div class="modal-backdrop" id="signinBackdrop" hidden>
+    <div class="modal signin-modal">
+      <div class="modal-titlebar">
+        <span>Sign in</span>
+        <button class="modal-close" data-close-modal>✕</button>
+      </div>
+      <div class="modal-body">
+        <h2>Let's get you signed in</h2>
+        <p class="muted">Sign in to Feedback Hub</p>
+        <button class="account-option selected" id="msAccountOption">
+          <span class="account-swatch"></span>
+          <span>
+            <strong>Microsoft account</strong>
+            <small>Email, phone or Skype</small>
+          </span>
+        </button>
+        <button class="account-option" id="workAccountOption">
+          <span class="account-swatch"></span>
+          <span>
+            <strong>Workplace or school account</strong>
+            <small>Assigned by your organisation</small>
+          </span>
+        </button>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" id="continueSignin">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FEEDBACK FORM MODAL ===== -->
+  <div class="modal-backdrop" id="formBackdrop" hidden>
+    <div class="modal form-modal">
+      <div class="modal-titlebar">
+        <span>Give feedback</span>
+        <button class="modal-close" data-close-modal>✕</button>
+      </div>
+      <form class="modal-body" id="feedbackForm">
+        <h2>Submit feedback to Microsoft</h2>
+
+        <label class="field">
+          <span>Summarise your feedback <em>*</em></span>
+          <input type="text" id="fieldTitle" maxlength="120" placeholder="Provide a quick summary" required />
+        </label>
+
+        <label class="field">
+          <span>What can we do better? <em>*</em></span>
+          <textarea id="fieldDescription" rows="4" placeholder="Do not include any private or sensitive information." required></textarea>
+        </label>
+
+        <label class="field">
+          <span>Select a category <em>*</em></span>
+          <select id="fieldArea">
+            <option value="">Search or select an option</option>
+          </select>
+        </label>
+
+        <div class="field">
+          <span>Add more details</span>
+          <div class="attach-row">
+            <button type="button" class="attach-btn" data-toast="Screenshot capture isn't wired up in this demo">📷 Capture screenshot</button>
+            <button type="button" class="attach-btn" data-toast="Step recording isn't wired up in this demo">⏺ Record steps</button>
+            <button type="button" class="attach-btn" data-toast="File attach isn't wired up in this demo">📎 Attach file</button>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Your name (optional)</span>
+          <input type="text" id="fieldAuthor" maxlength="60" placeholder="Anonymous" />
+        </label>
+
+        <input type="hidden" id="fieldCategory" value="suggestion" />
+
+        <p class="form-error" id="formError" hidden></p>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-ghost" data-close-modal>Cancel</button>
+          <button type="submit" class="btn-primary">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== DETAIL / COMMENTS MODAL ===== -->
+  <div class="modal-backdrop" id="detailBackdrop" hidden>
+    <div class="modal detail-modal" id="detailCard"></div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
